@@ -127,7 +127,7 @@ const SIZES = [
 ];
 
 // Borda recheada: preço adicional por pizza, conforme o tamanho (P, M ou G).
-const BORDER_PRICE = { P: 10, M: 10, G: 10 };
+const BORDER_PRICE = { P: 10, M: 12, G: 14 };
 // Recheios de borda disponíveis. AJUSTE conforme o que a pizzaria oferece.
 const BORDERS = [
   { id: 'mussarela', name: 'Mussarela' },
@@ -157,29 +157,48 @@ const COMBO = {
 };
 
 // Sabores.
+// Sabor pode ser só o nome (texto) ou { name, price } quando tem preço próprio.
 const SABOR_REFRI = ['Coca-Cola', 'Coca-Cola Zero', 'Sprite'];
 const SABORES_REFRI = ['Kuat Guaraná', 'Fanta Laranja', 'Fanta Uva', 'Fanta Guaraná'];
 const SABORES = ['Coca-Cola', 'Coca-Cola Zero'];
 const SABORES_LATA = ['Coca-Cola', 'Coca-Cola Zero', 'Fanta Laranja', 'Fanta Uva'];
 const AGUA_S_N = ['Com Gás', 'Sem Gás'];
-const CEVA_CONTI = ['Conti 269ml'];
-const CERVEJA_LATA = ['Brahma 269ml', 'Skol 269ml', 'Amstel 350ml'];
-const LONG_NECK = ['Heineken', 'Sol'];
-const LONG_0 = ['Skol Zero Álcool'];
-
-// Bebidas e preços.
-const DRINKS = [
-  { id: 'refri2l',   name: 'Refrigerante 2L',          price: 16, flavors: SABOR_REFRI },
-  { id: 'refris2l',  name: 'Outros refrigerantes 2L',  price: 12, flavors: SABORES_REFRI },
-  { id: 'refri1l',   name: 'Refrigerante 1L',          price: 10, flavors: SABORES },
-  { id: 'refri600',  name: 'Refrigerante 600 ml',      price: 8,  flavors: SABORES },
-  { id: 'lata',      name: 'Refrigerante lata 350 ml', price: 6,  flavors: SABORES_LATA },
-  { id: 'agua',      name: 'Água',                     price: 3,  flavors: AGUA_S_N },
-  { id: 'cevala',    name: 'Cerveja Lata',             price: 5,  flavors: CERVEJA_LATA },
-  { id: 'conti',     name: 'Cerveja Conti',            price: 4,  flavors: CEVA_CONTI },
-  { id: 'long',      name: 'Long Neck',                price: 10, flavors: LONG_NECK },
-  { id: 'long_0',    name: 'Long 0%',                  price: 8,  flavors: LONG_0 }
+// Cervejas com preço por sabor. AJUSTE os valores (provisórios, exceto Heineken R$ 10).
+const CERVEJA_LATA = [
+  { name: 'Amstel',    price: 6 },
+  { name: 'Brahma',    price: 6 },
+  { name: 'Budweiser', price: 7 },
+  { name: 'Original',  price: 8 },
+  { name: 'Skol',      price: 6 },
+  { name: 'Conti',     price: 5 }
 ];
+const LONG_NECK = [
+  { name: 'Corona',   price: 10 },
+  { name: 'Heineken', price: 12 },
+];
+
+// Bebidas e preços. O "price" vale para os sabores que não têm preço próprio.
+const DRINKS = [
+  { id: 'refri2l',   name: 'Refrigerante 2L',          price: 16,   flavors: SABOR_REFRI },
+  { id: 'refris2l',  name: 'Outros refrigerantes 2L',  price: 12,   flavors: SABORES_REFRI },
+  { id: 'refri1l',   name: 'Refrigerante 1L',          price: 10,   flavors: SABORES },
+  { id: 'refri600',  name: 'Refrigerante 600 ml',      price: 8,    flavors: SABORES },
+  { id: 'lata',      name: 'Refrigerante lata 350 ml', price: 6,    flavors: SABORES_LATA },
+  { id: 'agua',      name: 'Água',                     price: 3.50, flavors: AGUA_S_N },
+  { id: 'cevala',    name: 'Cerveja Lata',             price: 6,    flavors: CERVEJA_LATA },
+  { id: 'long',      name: 'Long Neck',                price: 10,   flavors: LONG_NECK },
+];
+
+// Sabor pode ser texto ou { name, price }
+const flavorName = f => (typeof f === 'string' ? f : f.name);
+const flavorPrice = (drink, f) =>
+  (typeof f === 'object' && f.price != null ? f.price : drink.price);
+
+// Preço da bebida de acordo com o sabor escolhido
+function drinkUnitPrice(drink, chosenName) {
+  const f = (drink.flavors || []).find(x => flavorName(x) === chosenName);
+  return f ? flavorPrice(drink, f) : drink.price;
+}
 
 // Lanches. EDITE aqui os nomes, descrições e preços (valores provisórios).
 const LANCHES = [
@@ -237,7 +256,7 @@ function itemInfo(item) {
       name: d.name,
       flavor: item.flavor || null,
       label: item.flavor ? d.name + ' - ' + item.flavor : d.name,
-      unit: d.price,
+      unit: drinkUnitPrice(d, item.flavor),
       size: null,
       sizeText: null,
     };
@@ -536,7 +555,7 @@ function syncLanches() {
 // ---- BEBIDAS ---------------------------------------
 // Sabor escolhido em cada bebida (só para as que têm sabores)
 state.drinkFlavor = {};
-DRINKS.forEach(d => { if (d.flavors) state.drinkFlavor[d.id] = d.flavors[0]; });
+DRINKS.forEach(d => { if (d.flavors) state.drinkFlavor[d.id] = flavorName(d.flavors[0]); });
  
 function renderDrinks() {
   const list = $('drinkList');
@@ -548,7 +567,7 @@ function renderDrinks() {
     row.dataset.id = d.id;
     row.innerHTML = '<div class="drink-info"><b></b><span class="drink-price"></span><select class="drink-flavor" hidden></select><small class="drink-note" hidden></small></div><div class="qty qty-sm"><button type="button" data-act="minus">−</button><output>0</output><button type="button" data-act="plus">+</button></div>';
     row.querySelector('b').textContent = d.name;
-    row.querySelector('.drink-price').textContent = money(d.price);
+    row.querySelector('.drink-price').textContent = money(drinkUnitPrice(d, currentFlavor(d.id)));
  
     const select = row.querySelector('select');
     if (d.flavors) {
@@ -556,12 +575,13 @@ function renderDrinks() {
       select.setAttribute('aria-label', 'Sabor de ' + d.name);
       d.flavors.forEach(f => {
         const opt = document.createElement('option');
-        opt.value = f;
-        opt.textContent = f;
+        opt.value = flavorName(f);
+        opt.textContent = flavorName(f);
         select.appendChild(opt);
       });
       select.addEventListener('change', () => {
         state.drinkFlavor[d.id] = select.value;
+        row.querySelector('.drink-price').textContent = money(drinkUnitPrice(d, select.value));
         syncDrinks();
       });
     }
