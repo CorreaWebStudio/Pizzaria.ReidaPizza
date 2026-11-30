@@ -146,14 +146,14 @@ const BORDERS = [
 // drink:     bebida que vem junto (ex.: 'Fanta Guaraná 2L'). null = combo sem bebida.
 // desc:      texto que aparece no cartão do combo.
 const COMBO = {
-  name: 'Combo da Sexta do Rei',
+  name: 'Combo da Terça do Rei',
   price: 64.90,                // preço fechado
   sizeOpt: 'G3',               // Grande, até 3 sabores
   maxFlavors: 3,
   flavorIds: ['4_queijo', 'frango_catu', 'calabresa'],
   drink: null,
   desc: '1 pizza grande (12 pedaços), até 3 sabores: 4 Queijo, Frango C/ Catupiry ou Calabresa',
-  days: [5],
+  days: [2],
 };
 
 // Sabores.
