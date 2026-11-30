@@ -147,7 +147,7 @@ const BORDERS = [
 // desc:      texto que aparece no cartão do combo.
 const COMBO = {
   name: 'Combo da Sexta do Rei',
-  price: 61.90,                // preço fechado
+  price: 64.90,                // preço fechado
   sizeOpt: 'G3',               // Grande, até 3 sabores
   maxFlavors: 3,
   flavorIds: ['4_queijo', 'frango_catu', 'calabresa'],
