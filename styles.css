@@ -113,6 +113,29 @@ header{
  
 .pizza-art{display:flex; align-items:center; justify-content:center;}
 .pizza-art svg{width:100%; max-width:340px; height:auto;}
+
+/* Duas fotos alternando com transição suave */
+.pizza-fade{position:relative; width:100%;}
+.pizza-fade img{display:block; width:100%; height:auto;}
+.pizza-fade .pf-b{
+  position:absolute; inset:0;
+  height:100%; object-fit:contain;
+  opacity:0;
+  animation:pizzaFade 8s ease-in-out infinite;
+}
+.pizza-fade .pf-a{animation:pizzaFadeA 8s ease-in-out infinite;}
+/* Foto 2: aparece e some */
+@keyframes pizzaFade{
+  0%, 40%   {opacity:0;}
+  50%, 90%  {opacity:1;}
+  100%      {opacity:0;}
+}
+/* Foto 1: some quando a foto 2 aparece (sincronizado com a de cima) */
+@keyframes pizzaFadeA{
+  0%, 40%   {opacity:1;}
+  50%, 90%  {opacity:0;}
+  100%      {opacity:1;}
+}
  
 /* Section shell */
 section{padding:76px 0;}
