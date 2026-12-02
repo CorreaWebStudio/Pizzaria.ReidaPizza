@@ -49,7 +49,7 @@ const PIZZAS = [
   { id: '5_queijo',      name: '5 Queijo',              desc: 'Molho, mussarela, provolone, parmesão, catupiry, cheddar e orégano',                   price: { P: 50, M: 59.90, G: 75 } },
   { id: 'alho_oleo',     name: 'Alho e Óleo',           desc: 'Molho, mussarela, alho, óleo e orégano',                                               price: { P: 50, M: 59.90, G: 75 } },
   { id: 'americana',     name: 'Americana',             desc: 'Molho, mussarela, calabresa, milho, ovo e orégano',                                    price: { P: 50, M: 59.90, G: 75 } },
-  { id: 'bancon',        name: 'Bacon',                 desc: 'Molho, mussarela, bacon e orégano',                                                    price: { P: 50, M: 59.90, G: 75 } },
+  { id: 'bacon',         name: 'Bacon',                 desc: 'Molho, mussarela, bacon e orégano',                                                    price: { P: 50, M: 59.90, G: 75 } },
   { id: 'baiana',        name: 'Baiana',                desc: 'Molho, mussarela, calabresa picada, pimenta e orégano',                                price: { P: 50, M: 59.90, G: 75 } },
   { id: 'brocolis',      name: 'Brócolis',              desc: 'Molho, mussarela, brócolis, bacon, catupiry e orégano',                                price: { P: 50, M: 59.90, G: 75 } },
   { id: 'calabresa',     name: 'Calabresa',             desc: 'Molho, mussarela, calabresa e orégano',                                                price: { P: 50, M: 59.90, G: 75 } },
@@ -57,7 +57,6 @@ const PIZZAS = [
   { id: 'cala_alho',     name: 'Calabresa C/ Alho',     desc: 'Molho, mussarela, calabresa, alho e orégano',                                          price: { P: 50, M: 59.90, G: 75 } },
   { id: 'cala_chedd',    name: 'Calabresa C/ Cheddar',  desc: 'Molho, mussarela, calabresa, cheddar, cebola e orégano',                               price: { P: 50, M: 59.90, G: 75 } },
   { id: 'carbonara',     name: 'Carbonara',             desc: 'Molho, mussarela, parmesão, bacon, tomate, azeitona, ovo e orégano',                   price: { P: 50, M: 59.90, G: 75 } },
-  { id: 'catupiry',      name: 'Catupiry',              desc: 'Molho, mussarela, catupiry e orégano',                                                 price: { P: 50, M: 59.90, G: 75 } },
   { id: 'crocante',      name: 'Crocante',              desc: 'Molho, mussarela, presunto, milho, bacon, batata palha e orégano',                     price: { P: 50, M: 59.90, G: 75 } },
   { id: 'frango',        name: 'Frango',                desc: 'Molho, mussarela, frango e orégano',                                                   price: { P: 50, M: 59.90, G: 75 } },
   { id: 'frango_catu',   name: 'Frango C/ Catupiry',    desc: 'Molho, mussarela, frango, catupiry e orégano',                                         price: { P: 50, M: 59.90, G: 75 } },
@@ -72,7 +71,6 @@ const PIZZAS = [
   { id: 'portuguesa',    name: 'Portuguesa',            desc: 'Molho, mussarela, presunto, cebola, pimentão, azeitona, ovo e orégano',                price: { P: 50, M: 59.90, G: 75 } },
   { id: 'siciliana',     name: 'Siciliana',             desc: 'Molho, mussarela, bacon, parmesão, catupiry e orégano',                                price: { P: 50, M: 59.90, G: 75 } },
   { id: 'strog_frang',   name: 'Strogonoff Frango',     desc: 'Molho, mussarela, frango, batata palha e orégano',                                     price: { P: 50, M: 59.90, G: 75 } },
-  { id: 'tomate_seco',   name: 'Tomate Seco',           desc: 'Molho, mussarela, tomate seco, rúcula e orégano',                                      price: { P: 50, M: 59.90, G: 75 } },
   { id: 'vegetariana',   name: 'Vegetariana',           desc: 'Molho, mussarela, palmito, azeitona, tomate, milho, cebola, pimentão e orégano',       price: { P: 50, M: 59.90, G: 75 } },
   
   { name: 'ESPECIAL'},
@@ -146,14 +144,14 @@ const BORDERS = [
 // drink:     bebida que vem junto (ex.: 'Fanta Guaraná 2L'). null = combo sem bebida.
 // desc:      texto que aparece no cartão do combo.
 const COMBO = {
-  name: 'Combo da Terça do Rei',
-  price: 64.90,                // preço fechado
+  name: 'Combo da Sexta do Rei',
+  price: 85.90,                // preço fechado
   sizeOpt: 'G3',               // Grande, até 3 sabores
   maxFlavors: 3,
-  flavorIds: ['4_queijo', 'frango_catu', 'calabresa'],
-  drink: null,
-  desc: '1 pizza grande (12 pedaços), até 3 sabores: 4 Queijo, Frango C/ Catupiry ou Calabresa',
-  days: [2],
+  flavorIds: null,
+  drink: ['Coca-cola 2L'],
+  desc: '1 pizza grande (12 pedaços), até 3 sabores tradicionais e uma coca-cola 2L',
+  days: [5],
 };
 
 // Sabores.
@@ -163,7 +161,7 @@ const SABORES_REFRI = ['Kuat Guaraná', 'Fanta Laranja', 'Fanta Uva', 'Fanta Gua
 const SABORES = ['Coca-Cola', 'Coca-Cola Zero'];
 const SABORES_LATA = ['Coca-Cola', 'Coca-Cola Zero', 'Fanta Laranja', 'Fanta Uva'];
 const AGUA_S_N = ['Com Gás', 'Sem Gás'];
-// Cervejas com preço por sabor. AJUSTE os valores (provisórios, exceto Heineken R$ 10).
+// Cervejas com preço por sabor. AJUSTE os valores.
 const CERVEJA_LATA = [
   { name: 'Amstel',    price: 6 },
   { name: 'Brahma',    price: 6 },
