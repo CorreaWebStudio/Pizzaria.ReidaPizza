@@ -149,7 +149,7 @@ const COMBO = {
   sizeOpt: 'G3',               // Grande, até 3 sabores
   maxFlavors: 3,
   flavorIds: null,
-  drink: ['Coca-cola 2L'],
+  drink: 'Coca-cola 2L',
   desc: '1 pizza grande (12 pedaços), até 3 sabores tradicionais e uma coca-cola 2L',
   days: [5],
 };
