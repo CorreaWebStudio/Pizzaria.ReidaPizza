@@ -135,25 +135,6 @@ const BORDERS = [
   { id: 'choco_bra', name: 'Chocolate Branco' },
 ];
 
-// ---- COMBO DO DIA ----------------------------------
-// Para trocar o combo de hoje, mude só este bloco.
-// days:      dias da semana em que o combo aparece (0 = domingo, 1 = segunda ... 6 = sábado).
-//            Use null para o combo aparecer todos os dias.
-// sizeOpt:   tamanho fixo do combo (id de SIZES). maxFlavors: máximo de sabores.
-// flavorIds: sabores permitidos no combo (ids de PIZZAS). null = todos os tradicionais.
-// drink:     bebida que vem junto (ex.: 'Fanta Guaraná 2L'). null = combo sem bebida.
-// desc:      texto que aparece no cartão do combo.
-const COMBO = {
-  name: 'Combo da Sexta do Rei',
-  price: 85.90,                // preço fechado
-  sizeOpt: 'G3',               // Grande, até 3 sabores
-  maxFlavors: 3,
-  flavorIds: null,
-  drink: 'Coca-cola 2L',
-  desc: '1 pizza grande (12 pedaços), até 3 sabores tradicionais e uma coca-cola 2L',
-  days: [5],
-};
-
 // Sabores.
 // Sabor pode ser só o nome (texto) ou { name, price } quando tem preço próprio.
 const SABOR_REFRI = ['Coca-Cola', 'Coca-Cola Zero', 'Sprite'];
@@ -218,22 +199,8 @@ const findAdicional = id => ADICIONAIS.find(a => a.id === id);
 // Itens com name vazio são apenas separadores antigos e são ignorados.
 const isHeader = p => !p.id;
 
-// Sabores permitidos no combo: somente os da categoria TRADICIONAL
-const COMBO_FLAVOR_IDS = new Set();
-(() => {
-  let cat = null;
-  PIZZAS.forEach(p => {
-    if (isHeader(p)) cat = p.name;
-    else if (cat === 'TRADICIONAL') COMBO_FLAVOR_IDS.add(p.id);
-  });
-})();
-// Se o combo define a lista de sabores (COMBO.flavorIds), ela vale no lugar dos tradicionais
-if (COMBO.flavorIds) {
-  COMBO_FLAVOR_IDS.clear();
-  COMBO.flavorIds.forEach(id => COMBO_FLAVOR_IDS.add(id));
-}
 const firstFlavor = PIZZAS.find(p => !isHeader(p));
-const state = { flavors: [firstFlavor.id], sizeOpt: 'G1', border: null, qty: 1, combo: false, cart: [] };
+const state = { flavors: [firstFlavor.id], sizeOpt: 'G1', border: null, qty: 1, cart: [] };
  
 const $ = id => document.getElementById(id);
 const money = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -276,19 +243,6 @@ function itemInfo(item) {
   const name = item.flavors.map(id => findPizza(id).name).join(' + ');
   const border = item.border ? BORDERS.find(b => b.id === item.border) : null;
   const borderPrice = border ? BORDER_PRICE[opt.size] : 0;
-  if (item.combo) {
-    return {
-      name,
-      flavor: null,
-      border: border ? border.name : null,
-      combo: true,
-      label: COMBO.name + ' - ' + name + (COMBO.drink ? ' + ' + COMBO.drink : '') + (border ? ' com borda ' + border.name : ''),
-      unit: COMBO.price + borderPrice,
-      size: opt.size,
-      sizeText: COMBO.name + ' · ' + opt.label + ', até ' + COMBO.maxFlavors + ' sabores' + (COMBO.drink ? ' + ' + COMBO.drink : '') + (border ? ' · Borda ' + border.name : ''),
-      flavorCount: item.flavors.length,
-    };
-  }
   return {
     name,
     flavor: null,
@@ -335,8 +289,7 @@ function renderFlavors() {
 
   list.innerHTML = '';
   // Os títulos de categoria (TRADICIONAL, ESPECIAL...) não aparecem na tela.
-  // Eles continuam em PIZZAS porque o combo usa a categoria para saber quais são os tradicionais.
-  PIZZAS.filter(p => !isHeader(p) && (!state.combo || COMBO_FLAVOR_IDS.has(p.id))).forEach(p => {
+  PIZZAS.filter(p => !isHeader(p)).forEach(p => {
     const label = document.createElement('label');
     label.className = 'flavor';
     label.innerHTML = '<input type="' + (multi ? 'checkbox' : 'radio') + '" name="flavor"><span class="flavor-body"><div><b></b><small></small></div><span></span></span>';
@@ -366,9 +319,7 @@ function syncFlavors() {
   });
   const hint = $('flavorHint');
   if (hint) {
-    hint.textContent = state.combo
-      ? 'Combo: escolha de 1 a ' + opt.flavors + ' sabores entre os disponíveis (' + state.flavors.length + ' de ' + opt.flavors + ').'
-      : multi
+    hint.textContent = multi
       ? 'Escolha ' + opt.flavors + ' sabores (' + state.flavors.length + ' de ' + opt.flavors + '). O preço é o do sabor mais caro.'
       : 'Escolha 1 sabor.';
   }
@@ -380,7 +331,7 @@ function renderPrices() {
   const size = findSizeOpt(state.sizeOpt).size;
   document.querySelectorAll('#flavorList .flavor').forEach(label => {
     const pizza = findPizza(label.querySelector('input').value);
-    label.querySelector('.flavor-body > span').textContent = state.combo ? 'no combo' : money(pizza.price[size]);
+    label.querySelector('.flavor-body > span').textContent = money(pizza.price[size]);
   });
   renderBorderPrices();
 }
@@ -423,24 +374,19 @@ function setQty(n) {
 // ---- CARRINHO --------------------------------------
 function addToCart() {
   const opt = findSizeOpt(state.sizeOpt);
-  const flavorsOk = state.combo ? state.flavors.length >= 1 : state.flavors.length === opt.flavors;
-  if (!flavorsOk) {
-    $('addHint').textContent = state.combo
-      ? 'Escolha de 1 a ' + COMBO.maxFlavors + ' sabores antes de adicionar o combo.'
-      : 'Escolha ' + opt.flavors + (opt.flavors > 1 ? ' sabores' : ' sabor') + ' antes de adicionar.';
+  if (state.flavors.length !== opt.flavors) {
+    $('addHint').textContent = 'Escolha ' + opt.flavors + (opt.flavors > 1 ? ' sabores' : ' sabor') + ' antes de adicionar.';
     return;
   }
 
   const key = [...state.flavors].sort().join('+');
-  const existing = state.cart.find(i => i.kind === 'pizza' && !!i.combo === state.combo && i.sizeOpt === opt.id && (i.border || null) === state.border && [...i.flavors].sort().join('+') === key);
+  const existing = state.cart.find(i => i.kind === 'pizza' && i.sizeOpt === opt.id && (i.border || null) === state.border && [...i.flavors].sort().join('+') === key);
   if (existing) existing.qty += state.qty;
-  else state.cart.push({ kind: 'pizza', sizeOpt: opt.id, flavors: [...state.flavors], border: state.border, combo: state.combo, qty: state.qty });
+  else state.cart.push({ kind: 'pizza', sizeOpt: opt.id, flavors: [...state.flavors], border: state.border, qty: state.qty });
 
   const names = state.flavors.map(id => findPizza(id).name).join(' + ');
   const borderName = state.border ? BORDERS.find(b => b.id === state.border).name : null;
-  $('addHint').textContent = state.combo
-    ? state.qty + 'x ' + COMBO.name + ' (' + names + (COMBO.drink ? ' + ' + COMBO.drink : '') + (borderName ? ', borda ' + borderName : '') + ') adicionado ao pedido.'
-    : state.qty + 'x ' + names + ' (' + opt.label + ', ' + opt.sub + (borderName ? ', borda ' + borderName : '') + ') adicionada ao pedido.';
+  $('addHint').textContent = state.qty + 'x ' + names + ' (' + opt.label + ', ' + opt.sub + (borderName ? ', borda ' + borderName : '') + ') adicionada ao pedido.';
   setQty(1);
   renderCart();
   setStatus('');
@@ -701,7 +647,7 @@ function buildPayload() {
     notes: $('custNotes').value.trim(),
     items: state.cart.map(i => {
       const info = itemInfo(i);
-      return { kind: i.kind, id: i.id || i.flavors.join('+'), sizeLabel: info.sizeText, flavorCount: info.flavorCount, name: info.label, pizzaName: info.name, border: info.border, flavor: info.flavor, size: info.size, combo: !!info.combo, qty: i.qty, unitPrice: info.unit, subtotal: info.unit * i.qty };
+      return { kind: i.kind, id: i.id || i.flavors.join('+'), sizeLabel: info.sizeText, flavorCount: info.flavorCount, name: info.label, pizzaName: info.name, border: info.border, flavor: info.flavor, size: info.size, qty: i.qty, unitPrice: info.unit, subtotal: info.unit * i.qty };
     }),
     total: orderTotal(),
   };
@@ -723,11 +669,10 @@ function buildWhatsAppText(o) {
   // Strogonoff Carne
   // Dois Amores
   pizzas.forEach(i => {
-    lines.push(i.qty + (i.size ? ' (' + i.size + ')' : '') + (i.combo ? ' - ' + COMBO.name.toUpperCase() : ''));
+    lines.push(i.qty + (i.size ? ' (' + i.size + ')' : ''));
     if (i.border) lines.push('com borda ' + i.border);
     lines.push('');
     i.pizzaName.split(' + ').forEach(f => lines.push(f));
-    if (i.combo && COMBO.drink) lines.push('+ ' + COMBO.drink);
   });
   if (lanches.length) {
     if (pizzas.length) lines.push('');
@@ -737,7 +682,7 @@ function buildWhatsAppText(o) {
   lines.push('', SEP);
 
   // Linhas de valores, somadas com "+" (a última linha não leva "+")
-  const prices = pizzas.map(i => (i.combo ? '*Combo:* ' : '*Pizza:* ') + money(i.subtotal));
+  const prices = pizzas.map(i => '*Pizza:* ' + money(i.subtotal));
   lanches.forEach(i => prices.push(i.qty + '- ' + i.pizzaName + ' : ' + money(i.subtotal)));
   if (o.delivery.fee) prices.push('*Taxa de entrega:* ' + money(o.delivery.fee));
   drinks.forEach(i =>
@@ -965,55 +910,9 @@ function resetPix() {
   pixState.code = '';
 }
 
-// ---- COMBO DO DIA: tela e comportamento ------------
-// Desenha o cartão do combo (só aparece nos dias definidos em COMBO.days)
-function renderCombo() {
-  const box = $('comboBox');
-  const list = $('comboList');
-  if (!box || !list) return;
-
-  const active = !COMBO.days || COMBO.days.includes(new Date().getDay());
-  box.hidden = !active;
-  if ($('promoDia')) $('promoDia').hidden = !active;
-  if (!active) return;
-
-  list.innerHTML = '';
-  const label = document.createElement('label');
-  label.className = 'size combo-card';
-  label.innerHTML = '<input type="checkbox" id="comboToggle"><span class="size-body"><b></b><small></small></span>';
-  label.querySelector('b').textContent = COMBO.name + ' - ' + money(COMBO.price);
-  label.querySelector('small').textContent = COMBO.desc;
-  label.querySelector('input').addEventListener('change', e => setCombo(e.target.checked));
-  list.appendChild(label);
-}
-
-// Liga/desliga o modo combo: trava o tamanho e mostra só os sabores do combo
-function setCombo(on) {
-  state.combo = on;
-  if (on) {
-    state.sizeOpt = COMBO.sizeOpt;
-    state.flavors = state.flavors.filter(id => COMBO_FLAVOR_IDS.has(id)).slice(0, COMBO.maxFlavors);
-    if (!state.flavors.length) state.flavors = [[...COMBO_FLAVOR_IDS][0]];
-  } else {
-    state.sizeOpt = 'G1';
-    state.flavors = state.flavors.slice(0, 1);
-  }
-  const toggle = $('comboToggle');
-  if (toggle) toggle.checked = on;
-  document.querySelectorAll('#sizeList input').forEach(input => {
-    input.checked = input.value === state.sizeOpt;
-    input.disabled = on;
-  });
-  $('sizeList').classList.toggle('is-locked', on);
-  $('addBtn').textContent = on ? 'Adicionar combo ao pedido' : 'Adicionar ao pedido';
-  $('addHint').textContent = '';
-  renderFlavors();
-}
-
 // ---- INICIALIZAÇÃO ---------------------------------
 if ($('flavorList')) {
   renderChoices();
-  renderCombo();
   renderBorders();
   renderLanches();
   renderDrinks();
