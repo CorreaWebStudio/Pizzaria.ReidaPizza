@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
  
@@ -44,7 +44,6 @@
         <p class="lead">Massa caseira, ingredientes selecionados, muito recheio e aquele sabor irresistível que conquista na primeira mordida. Mais que pizza, uma experiência de sabor que dá vontade de repetir.</p>
         <div class="hero-ctas">
           <a class="btn btn-secondary" href="https://wa.me/5545998377534?text=Ol%C3%A1!%20Quero%20uma%20informação." target="_blank" rel="noopener">+Info pelo WhatsApp</a>
-          <!-- TROCAR: coloque aqui o link real da loja no iFood -->
           <a class="btn btn-ifood" href="https://www.ifood.com.br/delivery/medianeira-pr/rei-da-pizza---medianeira-parque-independencia/15dc9a00-a81e-49e9-ad67-4b20544fceed?UTM_Medium=shareshare" target="_blank" rel="noopener">Pedir pelo iFood</a>
           <a class="btn btn-outline" href="#pedido">Ver cardápio</a>
         </div>
@@ -66,22 +65,12 @@
   <section id="pedido">
     <div class="wrap">
       <div class="section-head">
-        <h3 class="piscando" id="promoDia">👑SEXTOUUU COM COMBÃO🍕<br>
-        COMBO DA SEXTA DO REI <br> 
-        1 Pizza Grande (12 pedaços) até 3 sabores Tradicionais <br>e mais uma Coca-cola 2L, TUDO POR: R$85,90. <br>
-        PROMOÇÃO VALIDA SOMENTE PARA RETIRADA OU ENTREGA!
-        </h3>
         <h2>Monte seu pedido</h2>
         <p>Escolha o tamanho, os sabores e a quantidade. Depois é só enviar.</p>
       </div>
  
       <div class="order-grid">
         <div class="order-builder">
-          <fieldset class="field-group" id="comboBox" hidden>
-            <legend>Combo de hoje</legend>
-            <div class="size-list" id="comboList"></div>
-          </fieldset>
-
           <fieldset class="field-group">
             <legend>1. Tamanho e quantos sabores</legend>
             <div class="size-list" id="sizeList"></div>
@@ -230,7 +219,6 @@
         </ul>
         <div class="hero-ctas" style="margin-bottom:0;">
           <a class="btn btn-primary" href="#pedido">Fazer pedido</a>
-          <!-- TROCAR: coloque aqui o link real da loja no iFood -->
           <a class="btn btn-ifood" href="https://www.ifood.com.br/delivery/medianeira-pr/rei-da-pizza---medianeira-parque-independencia/15dc9a00-a81e-49e9-ad67-4b20544fceed?UTM_Medium=shareshare" target="_blank" rel="noopener">Pedir pelo iFood</a>
         </div>
       </div>
@@ -281,7 +269,7 @@
     </a>
   </div>
 </footer>
-<!-- Biblioteca que desenha o QR Code do Pix -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="script.js"></script>
 <a class="whatsapp-float" href="https://wa.me/5545998377534?text=Ol%C3%A1!%20Quero%20uma%20informação." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
