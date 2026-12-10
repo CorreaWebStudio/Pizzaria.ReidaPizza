@@ -74,31 +74,31 @@ const PIZZAS = [
   { id: 'vegetariana',   name: 'Vegetariana',           desc: 'Molho, mussarela, palmito, azeitona, tomate, milho, cebola, pimentão e orégano',       price: { P: 50, M: 59.90, G: 75 } },
   
   { name: 'ESPECIAL'},
-  { id: 'atum',          name: 'Atum',                    desc: 'Molho, mussarela, atum, cebola e orégano',                                           price: { P: 55, M: 75, G: 85 } },
-  { id: 'bolo_dori',     name: 'Bolonhesa C/ Doritos',    desc: 'Molho, mussarela, cheddar, carne, creme de leite, doritos e orégano',                price: { P: 55, M: 75, G: 85 } },
-  { id: 'broco_espe',    name: 'Brócolis C/ Cheddar',     desc: 'Molho, mussarela, brócolis, milho, cheddar, bacon e orégano',                        price: { P: 55, M: 75, G: 85 } },
-  { id: 'frango_espe',   name: 'Frango Especial',         desc: 'Molho, mussarela, frango, palmito, ervilha, catupiry, cheddar e orégano',            price: { P: 55, M: 75, G: 85 } },
-  { id: 'frango_rei',    name: 'Frango do Rei',           desc: 'Molho, mussarela, frango, creme de leite, milho e orégano',                          price: { P: 55, M: 75, G: 85 } },
-  { id: 'gorgonzola',    name: 'Gorgonzola',              desc: 'Molho, mussarela, gorgonzola, catupiry e orégano',                                   price: { P: 55, M: 75, G: 85 } },
-  { id: 'grego',         name: 'Grego',                   desc: 'Molho, mussarela, lombo canadense, cebola, palmito e orégano',                       price: { P: 55, M: 75, G: 85 } },
-  { id: 'lombo_abaca',   name: 'Lombo C/ Abacaxi',        desc: 'Molho, mussarela, lombo, abacaxi e orégano',                                         price: { P: 55, M: 75, G: 85 } },
-  { id: 'lombo_catu',    name: 'Lombo C/ Catupiry',       desc: 'Molho, mussarela, lombo, catupiry e orégano',                                        price: { P: 55, M: 75, G: 85 } },
-  { id: 'lombo_champ',   name: 'Lombo C/ Champignon',     desc: 'Molho, mussarela, lombo, champignon e orégano',                                      price: { P: 55, M: 75, G: 85 } },
-  { id: 'lombo_espe',    name: 'Lombo Especial',          desc: 'Molho, mussarela, lombo, azeitona, cebola, bacon e orégano',                         price: { P: 55, M: 75, G: 85 } },
-  { id: 'casa',          name: 'Moda da Casa',            desc: 'Molho, mussarela, lombo, calabresa, cebola roxa, requeijão e orégano',               price: { P: 55, M: 75, G: 85 } },
-  { id: 'strog_carne',   name: 'Strogonoff Carne',        desc: 'Molho, mussarela, carne, batata palha e orégano',                                    price: { P: 55, M: 75, G: 85 } },
+  { id: 'atum',          name: 'Atum',                    desc: 'Molho, mussarela, atum, cebola e orégano',                                           price: { P: 65, M: 85, G: 95 } },
+  { id: 'bolo_dori',     name: 'Bolonhesa C/ Doritos',    desc: 'Molho, mussarela, cheddar, carne, creme de leite, doritos e orégano',                price: { P: 65, M: 85, G: 95 } },
+  { id: 'broco_espe',    name: 'Brócolis C/ Cheddar',     desc: 'Molho, mussarela, brócolis, milho, cheddar, bacon e orégano',                        price: { P: 65, M: 85, G: 95 } },
+  { id: 'frango_espe',   name: 'Frango Especial',         desc: 'Molho, mussarela, frango, palmito, ervilha, catupiry, cheddar e orégano',            price: { P: 65, M: 85, G: 95 } },
+  { id: 'frango_rei',    name: 'Frango do Rei',           desc: 'Molho, mussarela, frango, creme de leite, milho e orégano',                          price: { P: 65, M: 85, G: 95 } },
+  { id: 'gorgonzola',    name: 'Gorgonzola',              desc: 'Molho, mussarela, gorgonzola, catupiry e orégano',                                   price: { P: 65, M: 85, G: 95 } },
+  { id: 'grego',         name: 'Grego',                   desc: 'Molho, mussarela, lombo canadense, cebola, palmito e orégano',                       price: { P: 65, M: 85, G: 95 } },
+  { id: 'lombo_abaca',   name: 'Lombo C/ Abacaxi',        desc: 'Molho, mussarela, lombo, abacaxi e orégano',                                         price: { P: 65, M: 85, G: 95 } },
+  { id: 'lombo_catu',    name: 'Lombo C/ Catupiry',       desc: 'Molho, mussarela, lombo, catupiry e orégano',                                        price: { P: 65, M: 85, G: 95 } },
+  { id: 'lombo_champ',   name: 'Lombo C/ Champignon',     desc: 'Molho, mussarela, lombo, champignon e orégano',                                      price: { P: 65, M: 85, G: 95 } },
+  { id: 'lombo_espe',    name: 'Lombo Especial',          desc: 'Molho, mussarela, lombo, azeitona, cebola, bacon e orégano',                         price: { P: 65, M: 85, G: 95 } },
+  { id: 'casa',          name: 'Moda da Casa',            desc: 'Molho, mussarela, lombo, calabresa, cebola roxa, requeijão e orégano',               price: { P: 65, M: 85, G: 95 } },
+  { id: 'strog_carne',   name: 'Strogonoff Carne',        desc: 'Molho, mussarela, carne, batata palha e orégano',                                    price: { P: 65, M: 85, G: 95 } },
 
   { name: 'PREMIUM'},
-  { id: 'bacon_frita',   name: 'Bacon C/ Fritas',         desc: 'Molho, mussarela, bacon, fritas e orégano',                                          price: { P: 60, M: 85, G: 95 } },
-  { id: 'bife_acebo',    name: 'Bife Acebolado',          desc: 'Molho, mussarela, bife, cebola e orégano',                                           price: { P: 60, M: 85, G: 95 } },
-  { id: 'camarao',       name: 'Camarão',                 desc: 'Molho, mussarela, camarão e orégano',                                                price: { P: 60, M: 85, G: 95 } },
-  { id: 'cama_catupi',   name: 'Camarão C/ Catupiry',     desc: 'Molho, mussarela, camarão, catupiry e orégano',                                      price: { P: 60, M: 85, G: 95 } },
-  { id: 'costela',       name: 'Costela',                 desc: 'Molho, mussarela, costela e orégano',                                                price: { P: 60, M: 85, G: 95 } },
-  { id: 'file_frita',    name: 'Filé C/ Fritas',          desc: 'Molho, mussarela, carne, batata frita, cebola e orégano',                            price: { P: 60, M: 85, G: 95 } },
-  { id: 'italiana',      name: 'Italiana',                desc: 'Molho, mussarela, salame, palmito e orégano',                                        price: { P: 60, M: 85, G: 95 } },
-  { id: 'pepperoni',     name: 'Pepperoni',               desc: 'Molho, mussarela, pepperoni, azeitona e orégano',                                    price: { P: 60, M: 85, G: 95 } },
-  { id: 'picanha',       name: 'Picanha',                 desc: 'Molho, mussarela, picanha, cebola e orégano',                                        price: { P: 60, M: 85, G: 95 } },
-  { id: 'majestade',     name: 'Pizza Majestade',         desc: 'Molho, mussarela, picanha, camarão, catupiry, cheddar, bacon crocante e orégano',    price: { P: 60, M: 85, G: 95 } },
+  { id: 'bacon_frita',   name: 'Bacon C/ Fritas',         desc: 'Molho, mussarela, bacon, fritas e orégano',                                          price: { P: 65, M: 85, G: 99.90 } },
+  { id: 'bife_acebo',    name: 'Bife Acebolado',          desc: 'Molho, mussarela, bife, cebola e orégano',                                           price: { P: 65, M: 85, G: 99.90 } },
+  { id: 'camarao',       name: 'Camarão',                 desc: 'Molho, mussarela, camarão e orégano',                                                price: { P: 65, M: 85, G: 99.90 } },
+  { id: 'cama_catupi',   name: 'Camarão C/ Catupiry',     desc: 'Molho, mussarela, camarão, catupiry e orégano',                                      price: { P: 65, M: 85, G: 99.90 } },
+  { id: 'costela',       name: 'Costela',                 desc: 'Molho, mussarela, costela e orégano',                                                price: { P: 65, M: 85, G: 99.90 } },
+  { id: 'file_frita',    name: 'Filé C/ Fritas',          desc: 'Molho, mussarela, carne, batata frita, cebola e orégano',                            price: { P: 65, M: 85, G: 99.90 } },
+  { id: 'italiana',      name: 'Italiana',                desc: 'Molho, mussarela, salame, palmito e orégano',                                        price: { P: 65, M: 85, G: 99.90 } },
+  { id: 'pepperoni',     name: 'Pepperoni',               desc: 'Molho, mussarela, pepperoni, azeitona e orégano',                                    price: { P: 65, M: 85, G: 99.90 } },
+  { id: 'picanha',       name: 'Picanha',                 desc: 'Molho, mussarela, picanha, cebola e orégano',                                        price: { P: 65, M: 85, G: 99.90 } },
+  { id: 'majestade',     name: 'Pizza Majestade',         desc: 'Molho, mussarela, picanha, camarão, catupiry, cheddar, bacon crocante e orégano',    price: { P: 65, M: 85, G: 99.90 } },
   
   { name: 'DOCE'},
   { id: 'Abacaxi',       name: 'Abacaxi',                 desc: 'Mussarela, abacaxi e leite condensado',                                              price: { P: 50, M: 65, G: 75 } },
@@ -334,16 +334,9 @@ function renderFlavors() {
   const multi = opt.flavors > 1;
 
   list.innerHTML = '';
-  PIZZAS.filter(p => !state.combo || COMBO_FLAVOR_IDS.has(p.id) || (isHeader(p) && p.name === 'TRADICIONAL')).forEach(p => {
-    // Título de categoria: não é um sabor, então não tem input nem preço
-    if (isHeader(p)) {
-      if (!p.name) return;
-      const h = document.createElement('h4');
-      h.className = 'flavor-category';
-      h.textContent = p.name;
-      list.appendChild(h);
-      return;
-    }
+  // Os títulos de categoria (TRADICIONAL, ESPECIAL...) não aparecem na tela.
+  // Eles continuam em PIZZAS porque o combo usa a categoria para saber quais são os tradicionais.
+  PIZZAS.filter(p => !isHeader(p) && (!state.combo || COMBO_FLAVOR_IDS.has(p.id))).forEach(p => {
     const label = document.createElement('label');
     label.className = 'flavor';
     label.innerHTML = '<input type="' + (multi ? 'checkbox' : 'radio') + '" name="flavor"><span class="flavor-body"><div><b></b><small></small></div><span></span></span>';
