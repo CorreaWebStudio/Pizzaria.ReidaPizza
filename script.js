@@ -159,11 +159,11 @@ const LONG_NECK = [
 
 // Bebidas e preços. O "price" vale para os sabores que não têm preço próprio.
 const DRINKS = [
-  { id: 'refri2l',   name: 'Refrigerante 2L',          price: 16,   flavors: SABOR_REFRI },
-  { id: 'refris2l',  name: 'Outros refrigerantes 2L',  price: 12,   flavors: SABORES_REFRI },
-  { id: 'refri1l',   name: 'Refrigerante 1L',          price: 10,   flavors: SABORES },
-  { id: 'refri600',  name: 'Refrigerante 600 ml',      price: 8,    flavors: SABORES },
-  { id: 'lata',      name: 'Refrigerante lata 350 ml', price: 6,    flavors: SABORES_LATA },
+  { id: 'refri2l',   name: 'Refrigerante 2L',          price: 17,   flavors: SABOR_REFRI },
+  { id: 'refris2l',  name: 'Outros refrigerantes 2L',  price: 14,   flavors: SABORES_REFRI },
+  { id: 'refri1l',   name: 'Refrigerante 1L',          price: 12,   flavors: SABORES },
+  { id: 'refri600',  name: 'Refrigerante 600 ml',      price: 10,   flavors: SABORES },
+  { id: 'lata',      name: 'Refrigerante lata 350 ml', price: 6.50, flavors: SABORES_LATA },
   { id: 'agua',      name: 'Água',                     price: 3.50, flavors: AGUA_S_N },
   { id: 'cevala',    name: 'Cerveja Lata',             price: 6,    flavors: CERVEJA_LATA },
   { id: 'long',      name: 'Long Neck',                price: 10,   flavors: LONG_NECK },
