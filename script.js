@@ -102,17 +102,17 @@ const PIZZAS = [
   { id: 'majestade',     name: 'Pizza Majestade',         desc: 'Molho, mussarela, picanha, camarão, catupiry, cheddar, bacon crocante e orégano',    price: { P: 65, M: 85, G: 99.90 } },
   
   { name: 'DOCE'},
-  { id: 'Abacaxi',       name: 'Abacaxi',                 desc: 'Mussarela, abacaxi e leite condensado',                                              price: { P: 50, M: 65, G: 75 } },
-  { id: 'banana',        name: 'Banana',                  desc: 'Mussarela, banana e canela',                                                         price: { P: 50, M: 65, G: 75 } },
-  { id: 'Brigadeiro',    name: 'Brigadeiro',              desc: 'Mussarela, chocolate preto e granulado',                                             price: { P: 50, M: 65, G: 75 } },
-  { id: 'choco_bran',    name: 'Chocolate Branco',        desc: 'Mussarela e chocolate branco',                                                       price: { P: 50, M: 65, G: 75 } },
-  { id: 'choco_preto',   name: 'Chocolate Preto',         desc: 'Mussarela e chocolate preto',                                                        price: { P: 50, M: 65, G: 75 } },
-  { id: 'dois_amores',   name: 'Dois Amores',             desc: 'Mussarela, chocolate branco e chocolate preto',                                      price: { P: 50, M: 65, G: 75 } },
-  { id: 'oreo',          name: 'Oreo',                    desc: 'Mussarela, biscoito e chocolate preto',                                              price: { P: 50, M: 65, G: 75 } },
-  { id: 'prestigio',     name: 'Prestígio',               desc: 'Mussarela, coco e leite condensado',                                                 price: { P: 50, M: 65, G: 75 } },
-  { id: 'romeu_julie',   name: 'Romeu e Julieta',         desc: 'Mussarela, goiabada e catupiry',                                                     price: { P: 50, M: 65, G: 75 } },
-  { id: 'sensa_Bran',    name: 'Sensação Branco',         desc: 'Mussarela, chocolate branco, morango, confete e leite condensado',                   price: { P: 50, M: 65, G: 75 } },
-  { id: 'sensa_preto',   name: 'Sensação Preto',          desc: 'Mussarela, chocolate preto, morango, confete e leite condensado',                    price: { P: 50, M: 65, G: 75 } },
+  { id: 'Abacaxi',       name: 'Abacaxi',                 desc: 'Mussarela, abacaxi e leite condensado',                                              price: { P: 55, M: 65, G: 80 } },
+  { id: 'banana',        name: 'Banana',                  desc: 'Mussarela, banana e canela',                                                         price: { P: 55, M: 65, G: 80 } },
+  { id: 'Brigadeiro',    name: 'Brigadeiro',              desc: 'Mussarela, chocolate preto e granulado',                                             price: { P: 55, M: 65, G: 80 } },
+  { id: 'choco_bran',    name: 'Chocolate Branco',        desc: 'Mussarela e chocolate branco',                                                       price: { P: 55, M: 65, G: 80 } },
+  { id: 'choco_preto',   name: 'Chocolate Preto',         desc: 'Mussarela e chocolate preto',                                                        price: { P: 55, M: 65, G: 80 } },
+  { id: 'dois_amores',   name: 'Dois Amores',             desc: 'Mussarela, chocolate branco e chocolate preto',                                      price: { P: 55, M: 65, G: 80 } },
+  { id: 'oreo',          name: 'Oreo',                    desc: 'Mussarela, biscoito e chocolate preto',                                              price: { P: 55, M: 65, G: 80 } },
+  { id: 'prestigio',     name: 'Prestígio',               desc: 'Mussarela, coco e leite condensado',                                                 price: { P: 55, M: 65, G: 80 } },
+  { id: 'romeu_julie',   name: 'Romeu e Julieta',         desc: 'Mussarela, goiabada e catupiry',                                                     price: { P: 55, M: 65, G: 80 } },
+  { id: 'sensa_Bran',    name: 'Sensação Branco',         desc: 'Mussarela, chocolate branco, morango, confete e leite condensado',                   price: { P: 55, M: 65, G: 80 } },
+  { id: 'sensa_preto',   name: 'Sensação Preto',          desc: 'Mussarela, chocolate preto, morango, confete e leite condensado',                    price: { P: 55, M: 65, G: 80 } },
 ];
 // Tamanhos e quantos sabores cada um aceita.
 // Quando a pizza tem mais de 1 sabor, o preço é o do sabor mais caro entre os escolhidos.
