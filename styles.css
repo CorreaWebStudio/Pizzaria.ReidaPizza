@@ -37,7 +37,7 @@ header{
 }
 .nav{
   display:flex; align-items:center; justify-content:space-between;
-  padding:18px 24px; max-width:1080px; margin:0 auto;
+  padding:10px 24px; max-width:1080px; margin:0 auto;
 }
 .wordmark{font-size:22px; font-weight:700; letter-spacing:-0.05em; color:yellow;
   display: flex;
@@ -46,15 +46,8 @@ header{
   gap: 1px;
 }
  
-.wordmark .crown {
-  width: 28px;
-  height: 28px;
-}
- 
-.wordmark--sm .crown {
-  width: 20px;
-  height: 20px;
-}
+.wordmark .logo{width:auto; height:76px; display:block;}
+.wordmark--sm .logo{height:64px;}
  
 .navlinks{display:flex; gap:28px; font-size:15px; font-weight:500;}
 .navlinks a{text-decoration:none; color:var(--ink-soft); transition:color .15s;}
@@ -174,23 +167,19 @@ section{padding:76px 0;}
 .pin{flex:0 0 auto; width:20px; height:20px; color:var(--white); margin-top:2px;}
  
 .map-box {
-  border: 1px solid var(--yellow);border-radius: 20px; padding: 5px 5px;
-  border-radius: 1px;
+  border: 1px solid var(--yellow); border-radius: 1px; padding: 5px;
   overflow: hidden;
   background: var(--dark);
-  min-height: 320px;
 }
 .map-box iframe {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 320px;
+  height: 360px;
   border: 0;
 }
  
 @media (max-width: 760px){
-  .map-box,
-  .map-box iframe{min-height: 260px;}
+  .map-box iframe{height: 420px;}
 }
  
 .map-box:hover{background:#e7c55c;}
@@ -208,7 +197,8 @@ footer{border-top:1px solid var(--yellow); padding:36px 0;}
   .navlinks a{padding:12px 0; border-bottom:1px solid var(--yellow);}
   .navlinks a:last-child{border-bottom:none;}
   .nav-open .navlinks{display:flex;}
-  .nav{position:relative; flex-wrap:wrap;}
+  .nav{position:relative; flex-wrap:wrap; padding-top:10px; padding-bottom:10px;}
+  .wordmark .logo{height:64px;}
  
   .hero-grid{grid-template-columns:1fr;}
   .pizza-art{order:-1; margin-bottom:8px;}
